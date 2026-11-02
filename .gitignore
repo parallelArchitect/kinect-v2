@@ -1,0 +1,44 @@
+# Kinect driver and external research repositories
+libfreenect2-metal/
+research/
+install/
+
+# Captured evidence and generated results
+evidence/
+results/
+
+# Python environments
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# AI models
+*.pt
+*.pth
+*.onnx
+*.engine
+
+# Large capture formats
+*.depth
+*.bin
+*.raw
+*.csi
+*.mp4
+*.avi
+*.mkv
+*.jpg
+*.jpeg
+*.png
+
+# Build artifacts
+build/
+CMakeFiles/
+*.so
+*.o
+
+# Local configuration and logs
+.env
+.env.*
+*.log

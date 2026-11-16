@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kinect-lightingtrace"
+version = "0.3.0"
+description = "Read-only RGB and IR lighting evidence instruments"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24", "opencv-python-headless>=4.7"]
+
+[project.scripts]
+lightingtrace = "lightingtrace.cli:main"
+lightingtrace-pro = "lightingtrace.pro:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["lightingtrace*"]
+exclude = ["tests*"]

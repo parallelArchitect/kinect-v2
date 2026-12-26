@@ -7,7 +7,7 @@ name = "kinecttrace-examiner"
 version = "0.3.0"
 description = "Local read-only KinectTrace evidence examiner with optional LightingTrace"
 requires-python = ">=3.10"
-dependencies = []
+dependencies = ["numpy>=1.26"]
 
 [project.optional-dependencies]
 lighting = ["kinect-lightingtrace>=0.3,<0.4"]
@@ -16,7 +16,7 @@ all = ["kinect-lightingtrace>=0.3,<0.4", "numpy>=1.26", "scipy>=1.11"]
 
 [project.scripts]
 kinecttrace-examiner = "kinecttrace_examiner.cli:main"
-kinecttrace = "kinecttrace_examiner.runner:main"
+kinecttrace = "kinecttrace.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["."]
@@ -24,3 +24,27 @@ include = ["kinecttrace_examiner*", "kinecttrace*"]
 
 [tool.setuptools.package-data]
 kinecttrace_examiner = ["*.cpp"]
+
+[tool.setuptools]
+py-modules = [
+    "kinecttrace_pulse_api",
+    "kinecttrace_native_rgb_compat",
+    "kinecttrace_pulsetrace_v2",
+]
+
+
+[tool.pytest.ini_options]
+testpaths = [
+    "kinecttrace_examiner/tests",
+    ".",
+]
+norecursedirs = [
+    ".git",
+    ".venv",
+    "build",
+    "build-*",
+    "dist",
+    "*.egg-info",
+    "libfreenect2-metal",
+    "libfreenect2",
+]

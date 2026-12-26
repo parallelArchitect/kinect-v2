@@ -80,3 +80,11 @@ The SDK also supports RGB, depth, and infrared recording analysis, sensor synchr
 ## Developer Documentation
 
 [SDK Developer Guide](docs/KINECTTRACE_SDK.md)
+
+## License
+
+KinectTrace is licensed under the **MIT License**.
+
+Copyright © 2026 parallelArchitect.
+
+See the [LICENSE](LICENSE) file for details.

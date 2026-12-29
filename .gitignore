@@ -42,3 +42,38 @@ CMakeFiles/
 .env
 .env.*
 *.log
+
+# Private recordings and research evidence
+recordings/
+kinecttrace_recordings/
+captures/
+datasets/
+calibration_evidence/
+case_*/
+joint_*/
+*.frames
+*.zst
+*.jsonl
+*.bag
+*.pcd
+*.ply
+
+# Additional image and video formats
+*.webp
+*.bmp
+*.tif
+*.tiff
+*.gif
+*.heic
+*.mov
+*.webm
+
+# Generated packages and backups
+*.egg-info/
+*.whl
+dist/
+models/
+*.bak
+*.backup
+*.tar.gz
+*.zip

@@ -1,6 +1,8 @@
 # KinectTrace
 
-**Modular Kinect v2 developer SDK and forensic diagnostics.** Inspect preserved RGB, depth, IR, timing, calibration, USB, and optical-pulse evidence without modifying the original recordings. Independent instruments produce findings; Core and Governor reconcile them.
+**KinectTrace is a modular, Linux-based Python SDK for developers, engineers, and researchers working with Microsoft Kinect v2 sensor technology.**
+
+It provides live acquisition and access to RGB, native depth, infrared, timing, and calibration data, alongside independent forensic instruments for analyzing sensor performance, USB communication, frame synchronization, acquisition reliability, and data integrity.
 
 ## Install
 
@@ -64,15 +66,11 @@ print(report["status"])
 
 **Development:** `python -m pytest -q`. Frozen acquisition remains separate from SDK analysis.
 
-### What is KinectTrace?
+### Research Tools
 
-KinectTrace is a modular Python SDK for the Microsoft Kinect v2 camera, combining sensor-data processing with forensic diagnostics.
+One of the research tools included in KinectTrace is **PulseTrace**, designed for contactless heart-rate estimation (BPM) using the Kinect v2 RGB camera. It analyzes subtle changes in light reflected from facial skin to estimate pulse without physical contact.
 
-One research application is **contactless heart-rate estimation (BPM)** using the Kinect v2 RGB camera. By analyzing subtle changes in light reflected from facial skin, KinectTrace estimates pulse without physical contact.
-
-For scientific validation, a **Vibeat S5W pulse monitor and ESP32 Bluetooth bridge** provide independent reference BPM measurements. KinectTrace compares these measurements with its camera-based estimates to assess accuracy.
-
-The SDK also supports RGB, depth, and infrared recording analysis, sensor synchronization, frame diagnostics, and evidence verification.
+For scientific validation, a **Vibeat S5W pulse monitor and ESP32 Bluetooth bridge** provide independent reference BPM measurements. PulseTrace compares these measurements with camera-based estimates to evaluate accuracy and measurement reliability.
 
 ## Hardware & Tools
 

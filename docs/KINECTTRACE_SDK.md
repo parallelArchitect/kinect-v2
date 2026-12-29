@@ -1,4 +1,4 @@
-# KinectTrace SDK 0.3.0
+# KinectTrace SDK 0.3.1
 
 KinectTrace is a modular Kinect v2 developer SDK with
 evidence-based forensic examination capabilities.
@@ -22,14 +22,20 @@ kinecttrace examples
 kinecttrace gui --help
 kinecttrace analyze --help
 kinecttrace verify --help
+kinecttrace record --help
+kinecttrace compare --help
+kinecttrace reconcile --help
+kinecttrace timing --help
+kinecttrace xyz --help
 ```
 
-The installed CLI provides SDK discovery and existing
-LightingTrace examiner commands.
-
-Hardware acquisition and forensic reconciliation currently
-use separately validated local workflows. They are not
-advertised as portable public CLI commands.
+The installed CLI provides SDK discovery, standalone acquisition and
+preserved-evidence examination. With the native runtime and Vibeat
+reference configured, start a live recording using `kinecttrace record --duration 30`.
+This opens the camera; prepare the subject and reference device first.
+The `compare`, `reconcile`, `timing` and `xyz` commands examine preserved
+evidence. XYZ requires the optional native geometry extension. See the
+[API reference](KINECTTRACE_API_REFERENCE.md) for requirements.
 
 ## Python API
 
@@ -90,9 +96,11 @@ Avoid machine-specific absolute paths in SDK code.
 
 ## Validation
 
-The December 26, 2026 acceptance evidence includes
-a successful 901-frame synchronized Kinect v2 + Vibeat
-recording with full camera contract PASS.
+On December 29, 2026, standalone live Kinect v2 + Vibeat acceptance
+passed with 901 synchronized frame bundles, zero sequence gaps and
+52 valid Vibeat packets. The recovered SDK passed 63 regression tests
+and 14 of 15 API checks. The optional native XYZ extension was not
+installed for that API run; see the [changelog](../CHANGELOG.md).
 
 Earlier recordings exhibited intermittent depth/IR
 sequence gaps. Their underlying cause remains unresolved.

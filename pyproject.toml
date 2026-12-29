@@ -4,12 +4,20 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "kinecttrace-examiner"
-version = "0.3.0"
+version = "0.3.1"
 description = "Local read-only KinectTrace evidence examiner with optional LightingTrace"
 requires-python = ">=3.10"
-dependencies = ["numpy>=1.26"]
+dependencies = []
 
 [project.optional-dependencies]
+live = ["numpy>=1.26", "scipy>=1.11", "opencv-python-headless>=4.8", "ultralytics>=8.3"]
+test = [
+    "pytest>=8",
+    "opencv-python-headless>=4.7",
+    "scipy>=1.11",
+    "matplotlib>=3.8",
+]
+
 lighting = ["kinect-lightingtrace>=0.3,<0.4"]
 geometry = ["numpy>=1.26", "scipy>=1.11"]
 all = ["kinect-lightingtrace>=0.3,<0.4", "numpy>=1.26", "scipy>=1.11"]
@@ -17,34 +25,18 @@ all = ["kinect-lightingtrace>=0.3,<0.4", "numpy>=1.26", "scipy>=1.11"]
 [project.scripts]
 kinecttrace-examiner = "kinecttrace_examiner.cli:main"
 kinecttrace = "kinecttrace.cli:main"
-
 [tool.setuptools.packages.find]
 where = ["."]
 include = ["kinecttrace_examiner*", "kinecttrace*"]
 
 [tool.setuptools.package-data]
 kinecttrace_examiner = ["*.cpp"]
+kinecttrace = ["*.cpp"]
 
 [tool.setuptools]
 py-modules = [
     "kinecttrace_pulse_api",
     "kinecttrace_native_rgb_compat",
     "kinecttrace_pulsetrace_v2",
-]
-
-
-[tool.pytest.ini_options]
-testpaths = [
-    "kinecttrace_examiner/tests",
-    ".",
-]
-norecursedirs = [
-    ".git",
-    ".venv",
-    "build",
-    "build-*",
-    "dist",
-    "*.egg-info",
-    "libfreenect2-metal",
-    "libfreenect2",
+    "pulsetrace_reconcile_v2",
 ]

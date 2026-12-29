@@ -84,7 +84,7 @@ def reconcile(case: Path, *, trace: Path | None = None, assembly: dict | None = 
     _require(all(a < b for a,b in zip(archive,archive[1:])), 'NONMONOTONIC_FRAME_INDEX')
     archive_set = set(archive)
     if assembly is None:
-        from kinecttrace import examine_depth_assembly  # installed validated instrument
+        from .depth_assembly import examine_depth_assembly  # installed validated instrument
         assembly = examine_depth_assembly(case/'journals')
     _require(assembly.get('status') == 'EVIDENCE_VALIDATED', 'FRAMETRACE_ASSEMBLY_NOT_VALIDATED')
     events = assembly.get('events') or []

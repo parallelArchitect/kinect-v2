@@ -31,7 +31,8 @@ def intervals(rows, field):
 
 
 def reconcile(case: Path) -> dict:
-    from kinecttrace import examine_depth_assembly, examine_usb_session
+    from .depth_assembly import examine_depth_assembly
+    from .usbtrace import examine_usb_session
 
     case = case.expanduser().resolve(strict=True)
     sources = list(case.glob('joint_*/kinect/rgb_evidence/frames.ndjson'))

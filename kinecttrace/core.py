@@ -153,3 +153,13 @@ def examine_preserved_evidence(report_file, *, cache_dir, deep_verify=False):
     """Reuse immutable examiner instrument outputs through the Governor."""
     from .preserved_examiner import examine_preserved
     return examine_preserved(report_file, cache_dir=cache_dir, deep_verify=deep_verify)
+
+
+def timing_instrument_registry():
+    return (Instrument('FrameTraceTiming', 'preserved host loop timing + archive index', 'examine_host_timing', required=False),)
+
+
+def examine_host_timing(case):
+    """Explicit optional forensic workflow, through Governor; never invokes GPU."""
+    from .governor import govern_host_timing
+    return govern_host_timing(case)

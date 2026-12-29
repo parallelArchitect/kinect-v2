@@ -84,6 +84,10 @@ def _native_library_candidates():
     import shutil
     import subprocess
 
+    # The separately installed native runtime is relative to the environment.
+    import sys
+    yield Path(sys.prefix) / "native" / "libfreenect2.so.0.4.0"
+
     # Deployment may place libfreenect2 beside the geometry bridge.
     pkg = Path(__file__).resolve().parent
     for folder in (pkg, pkg / '_native_libs'):

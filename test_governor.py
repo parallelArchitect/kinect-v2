@@ -2,8 +2,8 @@ import hashlib
 import json
 import tempfile
 import unittest
-from pathlib import Path
 from unittest.mock import patch
+from pathlib import Path
 from kinecttrace.governor import independently_reconcile, EvidenceContractError, write_report
 
 BASE=1_000_000_000_000

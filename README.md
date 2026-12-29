@@ -58,7 +58,8 @@ print(report["status"])
 - **December 25, 2026, 10:03 PM EST (America/New_York):** preserved Kinect v2 + Vibeat session `case_20261226T030344578069Z` passed bounded RGB/depth/IR, pulse, frame, and USB evidence checks. The `20261226` in the case ID is **UTC**, not the local session date.
 - **90 automated tests passed** at the December 25 local-time integration review. Tests and sampled checks do not certify every Python interface.
 - USBTrace retains real timeout/failure outcomes; *evidence validated* does not mean every USB transfer succeeded.
-- CLI discovery and examiner features are packaged; the validated live-capture launcher is not yet a portable public SDK command.
+- Version 0.3.1 provides the standalone `kinecttrace record --duration 30` command for configured Kinect v2 and Vibeat hardware. Native runtime and reference-device setup are required.
+- December 29, 2026: standalone live acceptance passed with 901 synchronized frame bundles, zero sequence gaps and 52 valid Vibeat packets. The recovered SDK passed 63 regression tests and 14 of 15 API checks; optional native XYZ was unavailable because its extension was not installed. See [CHANGELOG](CHANGELOG.md) for limitations.
 - Original evidence is read-only. Missing capabilities and unverifiable claims must be reported explicitly.
 
 **Development:** `python -m pytest -q`. Frozen acquisition remains separate from SDK analysis.
@@ -79,7 +80,9 @@ The SDK also supports RGB, depth, and infrared recording analysis, sensor synchr
 
 ## Developer Documentation
 
-[SDK Developer Guide](docs/KINECTTRACE_SDK.md)
+- [SDK Developer Guide](docs/KINECTTRACE_SDK.md)
+- [API Reference](docs/KINECTTRACE_API_REFERENCE.md)
+- [Changelog](CHANGELOG.md)
 
 ## License
 

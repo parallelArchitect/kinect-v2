@@ -348,3 +348,22 @@ def publish_hardware_session(session, *, output):
         os.fsync(handle.fileno())
     return {'status': report['status'], 'report': str(dest),
             'files_hashed': report['integrity']['files_hashed']}
+
+
+# KINECTTRACE_V7_HARDWARECORE_ADAPTER_V1
+# Explicit native V7 compatibility; legacy HardwareCore remains unmodified in behavior.
+_kt_v7_legacy_examine_hardware_session = examine_hardware_session
+
+def examine_hardware_session(session):
+    from .v7_hardware_adapter import is_v7_recording, examine_v7_hardware_session
+    if is_v7_recording(session):
+        from .v7_hardware_adapter import _case_root, _json
+        case = _case_root(session)
+        if (_json(case / 'kinecttrace_acceptance.json').get('status') == 'PASS'
+                and _json(case / 'kinecttrace_full_capture_contract.json').get('status') == 'PASS'):
+            return examine_v7_hardware_session(session)
+    # KINECTTRACE_STANDALONE_FAILED_CASE_V1
+    from .standalone_failed_case import is_standalone_case, examine_standalone_case
+    if is_standalone_case(session):
+        return examine_standalone_case(session)
+    return _kt_v7_legacy_examine_hardware_session(session)

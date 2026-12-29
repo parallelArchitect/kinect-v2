@@ -242,15 +242,8 @@ def _kinecttrace_zstd_frame_report(run):
 
     run = _Path(run).expanduser().resolve(strict=True)
     base = run / 'kinect/rgb_evidence'
-    parent = next((p for p in (run, *run.parents)
-                   if (p / 'tools/kinecttrace_acceptance_runtime.py').is_file()), None)
-    if parent is None:
-        raise EvidenceError('Installed KinectTrace native archive verifier not found')
-    spec = _importlib_util.spec_from_file_location(
-        '_kinecttrace_installed_archive_verifier', parent/'tools/kinecttrace_acceptance_runtime.py')
-    mod = _importlib_util.module_from_spec(spec)
-    spec.loader.exec_module(mod)
-    checks, ok = mod.verify_archive(base)
+    from kinecttrace._archive_acceptance import verify_archive
+    checks, ok = verify_archive(base)
     if not ok:
         raise EvidenceError('NATIVE_ARCHIVE_INTEGRITY_FAIL: '+_json.dumps(checks,sort_keys=True))
 

@@ -292,3 +292,67 @@ def govern_preserved_examiner(report):
     return {'status':'PASS','contract':'PREVIOUSLY_VALIDATED_REPORT_REUSE',
             'source_integrity':report.get('evidence_integrity_status'),
             'causal_status':'NOT_ESTABLISHED'}
+
+
+def govern_host_timing(case):
+    """Validate preserved experimental timing against its colocated archive index.
+
+    Hashes identify inspected bytes, not independent authentication of the probe.
+    Missing/partial coverage is explicit; no raw image decoding is needed.
+    """
+    root = Path(case).expanduser().resolve(strict=True)
+    require(root.is_dir(), 'Expected case directory')
+    paths = list(root.glob('joint_*/kinect/*.loop_timing.ndjson'))
+    if not paths:
+        return {'status': 'NOT_ACQUIRED', 'GPUTrace': 'NOT_OBSERVED_FOR_THIS_SESSION'}
+    require(len(paths) == 1, 'Ambiguous timing evidence')
+    path = paths[0]
+    index = path.parent / 'rgb_evidence' / 'frames.ndjson'
+    manifest = index.parent / 'manifest.json'
+    # Native recordings use frame_manifest.json in some versions.
+    if not manifest.is_file():
+        manifest = index.parent / 'frame_manifest.json'
+    for p in (path, index, manifest):
+        require(p.is_file() and not p.is_symlink() and p.resolve().is_relative_to(root), 'Unsafe or missing timing source')
+    def load_once(p):
+        data = p.read_bytes()
+        return data, {'path': str(p.resolve()), 'sha256': sha256(data).hexdigest(), 'bytes': len(data)}
+    timing_bytes, timing_source = load_once(path)
+    index_bytes, index_source = load_once(index)
+    manifest_bytes, manifest_source = load_once(manifest)
+    provenance = [timing_source, index_source, manifest_source]
+    meta = json.loads(manifest_bytes)
+    require(meta.get('status') == 'COMPLETE', 'Archive index not sealed')
+    require(meta.get('index_sha256') == provenance[1]['sha256'], 'Frame index hash mismatch')
+    entries = [json.loads(line) for line in index_bytes.splitlines()]
+    require(len(entries) == meta.get('frames'), 'Frame index count mismatch')
+    pairs = [(e['depth_seq'], e['color_seq']) for e in entries]
+    require(len(set(pairs)) == len(pairs), 'Duplicate archive pairs')
+    positions = {pair: i for i, pair in enumerate(pairs)}
+    rows = [json.loads(line) for line in timing_bytes.splitlines()]
+    require(bool(rows), 'Empty timing evidence')
+    previous = -1
+    previous_end = -1
+    for row in rows:
+        require(type(row.get('duplicate')) is bool, 'Missing duplicate flag')
+        pair = (row.get('depth_seq'), row.get('color_seq'))
+        require(all(type(x) is int and x >= 0 for x in pair) and pair in positions, 'Unmatched timing sequence')
+        pos = positions[pair]
+        require(pos > previous, 'Timing sequence order or duplicate mismatch')
+        previous = pos
+        fields = ['read_start_ns', 'read_end_ns', 'writer_start_ns', 'writer_end_ns', 'depth_end_ns']
+        if not row['duplicate']:
+            fields += ['pose_start_ns']
+            require((row.get('resize_end_ns') is None) == (row.get('predict_end_ns') is None), 'Incomplete prediction timing')
+            if row.get('resize_end_ns') is not None:
+                fields += ['resize_end_ns', 'predict_end_ns']
+            fields += ['pose_end_ns', 'roi_end_ns', 'estimator_end_ns', 'loop_end_ns']
+        stamps = [row.get(f) for f in fields]
+        require(all(type(x) is int and x >= 0 for x in stamps), 'Invalid timing timestamp')
+        require(stamps == sorted(stamps) and stamps[0] >= previous_end, 'Host timing order violation')
+        previous_end = stamps[-1]
+    from .frametrace_timing import summarize_timing
+    return {'status': 'HOST_TIMING_RECONCILED', 'coverage': 'FULL' if len(rows) == len(entries) else 'PARTIAL',
+            'timed_rows': len(rows), 'archive_rows': len(entries), 'provenance': provenance,
+            'clock': 'HOST_MONOTONIC_NS', 'GPUTrace': 'NOT_OBSERVED_FOR_THIS_SESSION',
+            'measurements': summarize_timing(rows), 'source_policy': 'READ_ONLY'}

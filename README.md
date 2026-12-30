@@ -95,3 +95,22 @@ KinectTrace is licensed under the **MIT License**.
 Copyright © 2026 parallelArchitect.
 
 See the [LICENSE](LICENSE) file for details.
+
+## Numerical measurement and geometry
+
+```bash
+python -m pip install '.[geometry]'
+```
+
+## Developer regression tests
+
+Install the bundled LightingTrace package and test dependencies:
+
+```bash
+python -m pip install ./lightingtrace_v3
+python -m pip install '.[test]'
+python -m pip check
+python -m pytest -q
+```
+
+Validated release candidate: 94 regression tests passed.

@@ -29,3 +29,31 @@ Hardware for **synchronized Kinect v2 optical pulse research**. These devices ar
 The **ESP32 does not calculate Kinect optical BPM**: it transports independent reference readings so KinectTrace can compare the two measurements. Device connection and an available BPM value alone do **not** establish scientific accuracy.
 
 **Sources:** [Vibeat setup FAQ](https://vibeatstore.com/en-gb/pages/product-faqs) · [S5/S5W manual](https://device.report/m/9effe1bf772e43712bcbacb7256f6b88dc5ba1638f5cbd2da5cda79d9146c143_optim.pdf)
+
+## Linux SDK installation
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+```
+
+### Validated NVIDIA CUDA 12.6 configuration
+
+```bash
+python -m pip install torch==2.10.0+cu126 torchvision==0.25.0+cu126 --index-url https://download.pytorch.org/whl/cu126
+python -m pip install '.[live]'
+python -m pip check
+```
+
+### Native runtime installation
+
+Once the verified native package is available:
+
+```bash
+bash tools/install_native.sh
+kinecttrace record --preflight
+```
+
+Configure your own ESP32 serial device and Vibeat Bluetooth address.
+Native runtime libraries are required for live recording, not offline examination.
+

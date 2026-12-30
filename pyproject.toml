@@ -10,7 +10,15 @@ requires-python = ">=3.10"
 dependencies = []
 
 [project.optional-dependencies]
-live = ["numpy>=1.26", "scipy>=1.11", "opencv-python-headless>=4.8", "ultralytics>=8.3"]
+pulse = ["numpy>=1.26", "scipy>=1.11"]
+live = [
+    "numpy>=1.26",
+    "scipy>=1.11",
+    "opencv-python>=4.8",
+    "ultralytics==8.4.264",
+    "torch==2.10.0",
+    "torchvision==0.25.0",
+]
 test = [
     "pytest>=8",
     "opencv-python-headless>=4.7",

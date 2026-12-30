@@ -13,6 +13,12 @@ python -m pip install .
 kinecttrace --help
 ```
 
+### PulseTrace installation
+
+```bash
+python -m pip install '.[pulse]'
+```
+
 ## Explore the SDK
 
 ```bash

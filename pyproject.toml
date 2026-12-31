@@ -5,6 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "kinecttrace-examiner"
 version = "0.3.2"
+license = "AGPL-3.0-or-later AND MIT AND Apache-2.0"
 description = "Local read-only KinectTrace evidence examiner with optional LightingTrace"
 requires-python = ">=3.10"
 dependencies = []

@@ -37,11 +37,13 @@ The setup guide provides SDK installation, hardware configuration, native runtim
 - [API Reference](docs/KINECTTRACE_API_REFERENCE.md)
 - [Changelog](CHANGELOG.md)
 
+<!-- BEGIN KINECTTRACE_LICENSE -->
 ## License
 
-KinectTrace is licensed under the **MIT License**.
+KinectTrace v0.3.2 and later is licensed under the GNU AGPL-3.0-or-later (`LICENSE`). Copyright 2026 parallelArchitect.
+Releases before v0.3.2 were published under MIT and remain under MIT.
 
-Copyright © 2026 parallelArchitect.
+The optional `live` extra uses Ultralytics YOLO, which is AGPL-3.0. Within the native runtime, the capture bridge and geometry module are MIT and the modified libfreenect2 driver is Apache-2.0; their source is in `native_src/`. Every component is listed in `release/licenses/README.md`.
 
-- [MIT License](LICENSE)
-- [Native Runtime & Third-Party Licenses](release/licenses/README.md)
+Not bundled, install separately: NVIDIA CUDA 12 runtime (`libcudart.so.12`, required by the native driver), libusb-1.0, libturbojpeg, GLFW 3, an OpenCL ICD loader, OpenGL and libudev.
+<!-- END KINECTTRACE_LICENSE -->

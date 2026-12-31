@@ -1,0 +1,97 @@
+/** @page guides Guides
+
+Every user-facing document in this repository is listed below and appears in
+the same category under the site-wide **Guides** menu. Start with @ref
+getting_started if you have not yet captured frames from a device.
+
+@htmlonly
+<div class="docs-guide-grid">
+  <div class="docs-card docs-guide-card">
+    <h2>Install &amp; Upgrade</h2>
+    <ul class="docs-link-list">
+      <li><a href="install_macos.html">Installing on macOS</a><span>Homebrew,
+      Apple Silicon, Metal, and architecture fixes.</span></li>
+      <li><a href="install_linux.html">Installing on Linux</a><span>Packages,
+      optional backends, udev rules, and multiple sensors.</span></li>
+      <li><a href="install_windows.html">Installing on Windows</a><span>UsbDk
+      or libusbK, dependencies, Visual Studio, and vcpkg.</span></li>
+      <li><a href="kinect_v1_vs_v2.html">Kinect v1 versus Kinect v2</a><span>
+      Identify the sensor and avoid incompatible v1 advice.</span></li>
+      <li><a href="v0_4_migration.html">Migrating to libfreenect2 0.4</a><span>
+      C++17, typed frames, runtime statistics, calibration, and manifests.</span></li>
+      <li><a href="v0_3_migration.html">Migrating to libfreenect2 0.3</a><span>
+      Timing, lifecycle, recording, filtering, CUDA, and calibration.</span></li>
+      <li><a href="v0_3_upstream_coverage.html">v0.3 upstream coverage</a><span>
+      Issue mapping and hosted versus hardware validation status.</span></li>
+    </ul>
+  </div>
+
+  <div class="docs-card docs-guide-card">
+    <h2>Operate &amp; Troubleshoot</h2>
+    <ul class="docs-link-list">
+      <li><a href="configuration.html">Runtime configuration</a><span>Depth
+      filters, environment variables, RGB decoders, and camera controls.</span></li>
+      <li><a href="frame_timing.html">Frame timing and software pairing</a><span>
+      Device clocks, timestamp thresholds, and synchronization limits.</span></li>
+      <li><a href="linux_usb.html">USB bandwidth and transfer tuning</a><span>
+      Controller budgets, transfer pools, usbfs, and autosuspend.</span></li>
+      <li><a href="troubleshooting.html">Troubleshooting</a><span>Enumeration,
+      stalled streams, pipeline failures, depth problems, and bug reports.</span></li>
+      <li><a href="faq.html">Frequently asked questions</a><span>Mirroring,
+      emitters, logs, timestamps, audio, tracking, and interference.</span></li>
+    </ul>
+  </div>
+
+  <div class="docs-card docs-guide-card">
+    <h2>Process &amp; Integrate</h2>
+    <ul class="docs-link-list">
+      <li><a href="registration.html">Registration and coordinate mapping</a><span>
+      Convert among depth pixels, color pixels, and metric 3-D points.</span></li>
+      <li><a href="calibration_profiles.html">Camera calibration profiles</a><span>
+      Canonical JSON, offline calibration, quality gates, and legacy YAML.</span></li>
+      <li><a href="depth_accuracy.html">Depth accuracy and calibration</a><span>
+      Systematic offset, warm-up drift, intrinsics, and SDK differences.</span></li>
+      <li><a href="depth_calibration.html">Per-device depth correction</a><span>
+      Fit, validate, and explicitly apply a linear correction profile.</span></li>
+      <li><a href="recording_replay.html">Recording, replay, and multiple Kinects</a><span>
+      Capture raw streams and replay them through any pipeline.</span></li>
+      <li><a href="webcam.html">Using Kinect v2 as a webcam</a><span>Bridge RGB
+      frames into webcam-oriented applications.</span></li>
+      <li><a href="python.html">Using libfreenect2 from Python</a><span>Bindings,
+      registered depth, and the supported pose-estimation workflow.</span></li>
+    </ul>
+  </div>
+
+  <div class="docs-card docs-guide-card">
+    <h2>Internals &amp; Performance</h2>
+    <ul class="docs-link-list">
+      <li><a href="protocol.html">Kinect v2 USB protocol</a><span>Topology,
+      command transactions, calibration pages, and stream framing.</span></li>
+      <li><a href="performance.html">Benchmarking and performance</a><span>
+      Reproducible measurements, processing costs, and decoder choices.</span></li>
+    </ul>
+  </div>
+
+  <div class="docs-card docs-guide-card">
+    <h2>Contribute</h2>
+    <ul class="docs-link-list">
+      <li><a href="development.html">Development and contributing</a><span>
+      Toolchains, builds, formatting, documentation, CI, and patches.</span></li>
+      <li><a href="quality.html">Quality checks</a><span>Tests, sanitizers,
+      fuzzing, coverage, static analysis, and hardware soak.</span></li>
+      <li><a href="test_plan.html">Test plan</a><span>Automated coverage,
+      hardware smoke checks, lifecycle tests, and release evidence.</span></li>
+      <li><a href="self_hosted_runner.html">Self-hosted macOS CI runner</a><span>
+      Provision and maintain the machine that validates Metal.</span></li>
+    </ul>
+  </div>
+</div>
+@endhtmlonly
+
+@htmlonly
+<div class="docs-actions docs-footer-actions">
+  <a class="primary-button" href="getting_started.html">Getting Started</a>
+  <a class="docs-secondary-button" href="topics.html">API topics</a>
+</div>
+@endhtmlonly
+*/

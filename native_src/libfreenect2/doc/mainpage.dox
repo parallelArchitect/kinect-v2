@@ -1,0 +1,95 @@
+/** @mainpage %libfreenect2
+
+@htmlonly
+<div class="docs-hero">
+  <div class="docs-eyebrow">Kinect for Windows v2 · Linux · macOS · Windows</div>
+  <p class="docs-lead">A cross-platform C++ driver for streaming color,
+  infrared, and depth over USB 3.0, with color-to-depth registration and
+  accelerated processing pipelines including Metal on Apple Silicon.</p>
+  <div class="docs-actions">
+    <a class="primary-button" href="getting_started.html">Start building</a>
+    <a class="docs-secondary-button" href="guides.html">Browse every guide</a>
+  </div>
+</div>
+@endhtmlonly
+
+@warning This project supports the **Kinect for Windows v2** sensor (K4W2),
+not Kinect v1 or Xbox 360 sensors. If you are unsure which hardware you have,
+start with @ref kinect_v1_vs_v2.
+
+Choose your path
+================
+
+@htmlonly
+<div class="docs-card-grid">
+  <div class="docs-card">
+    <h2>Install the driver</h2>
+    <p>Set up the USB driver, dependencies, optional accelerators, and build
+    tools for your platform.</p>
+    <p><a href="install_macos.html">macOS</a> ·
+    <a href="install_linux.html">Linux</a> ·
+    <a href="install_windows.html">Windows</a></p>
+  </div>
+  <div class="docs-card">
+    <h2>Capture your first frames</h2>
+    <p>Build Protonect, open a device, receive synchronized frame sets, and
+    register color into depth space.</p>
+    <p><a href="getting_started.html">Follow Getting Started →</a></p>
+  </div>
+  <div class="docs-card">
+    <h2>Solve a device problem</h2>
+    <p>Diagnose enumeration, USB bandwidth, permissions, stalled streams, and
+    unavailable processing backends.</p>
+    <p><a href="troubleshooting.html">Open troubleshooting →</a></p>
+  </div>
+  <div class="docs-card">
+    <h2>Look up the API</h2>
+    <p>Browse public functionality by topic or jump directly to the complete
+    class reference.</p>
+    <p><a href="topics.html">Topics</a> ·
+    <a href="annotated.html">Classes</a></p>
+  </div>
+</div>
+@endhtmlonly
+
+What you can build
+==================
+
+@htmlonly
+<div class="docs-feature-list">
+  <div><strong>Live RGB, IR, and depth</strong><br/>Stream all Kinect v2 camera
+  outputs through one device API.</div>
+  <div><strong>Registered point clouds</strong><br/>Map between depth, color,
+  and metric 3-D coordinates.</div>
+  <div><strong>Portable processing</strong><br/>Choose CPU, Metal, OpenGL,
+  OpenCL, CUDA, VA-API, and platform JPEG backends.</div>
+  <div><strong>Offline workflows</strong><br/>Record raw streams, replay them,
+  and apply explicit calibration profiles.</div>
+</div>
+@endhtmlonly
+
+Find every guide
+================
+
+The @ref guides page is the complete catalog for installation, configuration,
+timing, calibration, registration, recording, Python, performance, protocol,
+quality, migration, and contributor material. The same categories are always
+available from the **Guides** menu and the navigation tree.
+
+Project scope
+=============
+
+This documentation is written for application developers who need images or
+3-D data from a Kinect v2 and for maintainers extending the driver. Familiarity
+with C++, camera calibration, or 3-D geometry is useful for the deeper guides,
+but is not required for @ref getting_started.
+
+The library does not implement firmware updates, Kinect SDK body/skeleton
+tracking, or calibrated directional audio. Linux can expose the raw microphone
+array through ALSA; see @ref faq. USB 3.0 controller and driver differences can
+still affect reliability, so production deployments should follow @ref
+troubleshooting and @ref test_plan.
+
+Source, issue tracking, and contributions live at
+<https://github.com/hbmartin/libfreenect2-metal>.
+*/

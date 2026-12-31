@@ -172,3 +172,13 @@ python -m pytest -q
 ```
 
 See the [CHANGELOG](../CHANGELOG.md) for release validation results.
+
+<!-- BEGIN KINECTTRACE_CUDA_RUNTIME -->
+## CUDA 12 runtime
+
+The native driver (`libfreenect2.so.0.4.0`) links `libcudart.so.12`. KinectTrace does not bundle the CUDA runtime; install the NVIDIA CUDA 12 runtime from NVIDIA before loading the driver. Check that it is installed:
+
+```
+ldconfig -p | grep libcudart.so.12
+```
+<!-- END KINECTTRACE_CUDA_RUNTIME -->

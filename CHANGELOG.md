@@ -5,6 +5,17 @@ hardware acceptance and scientific measurement accuracy are reported separately.
 
 ## [0.3.2] — December 31, 2026
 
+<!-- BEGIN KINECTTRACE_V032_LICENSING -->
+### Licensing and source
+
+- Project license changed from MIT to AGPL-3.0-or-later, because the optional live pose path uses Ultralytics YOLO (AGPL-3.0). Releases before v0.3.2 remain MIT.
+- Added source for the capture bridge (MIT) in `native_src/bridge/` and the geometry module (MIT) in `native_src/geometry/`.
+- Added the modified libfreenect2 driver source (Apache-2.0), including its third-party headers, in `native_src/libfreenect2/`, with per-file modification notices.
+- Updated the licensing index (`release/licenses/README.md`) and the license files in `dist/kinecttrace-native-linux-x86_64.tar.gz`.
+- Documented the CUDA 12 runtime and system library requirements.
+- No changes to code, acquisition algorithms or binaries.
+<!-- END KINECTTRACE_V032_LICENSING -->
+
 ### Added
 - One-time ESP32 and Vibeat discovery with persistent local configuration.
 - Automatic native Geometry extension discovery.

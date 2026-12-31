@@ -1,44 +1,19 @@
 # Native Runtime & Third-Party Licenses
 
-KinectTrace separates its SDK licensing from the licensing of
-native runtime components and third-party dependencies.
+<!-- BEGIN KINECTTRACE_LICENSES -->
+## Licenses
 
-## Component Licensing
+| Component | License | Source (repository) | License text (this folder) |
+| --- | --- | --- | --- |
+| KinectTrace SDK, v0.3.2 and later | AGPL-3.0-or-later | repository root | `LICENSE` in the repository root |
+| KinectTrace releases before v0.3.2 | MIT | earlier tags | MIT text in each earlier release |
+| Capture bridge (`native/libkinecttrace_capture_bridge_verified.so`) | MIT | `native_src/bridge/` | `kinecttrace/LICENSE` |
+| Geometry module (`native/_kinecttrace_geometry.so`) | MIT | `native_src/geometry/` | `kinecttrace/LICENSE` |
+| Modified libfreenect2 driver (`native/libfreenect2.so.0.4.0`) | Apache-2.0 | `native_src/libfreenect2/` | `libfreenect2/` (LICENSE, APACHE20, CONTRIB, MODIFICATIONS.txt) |
+| Third-party code inside libfreenect2 | see each license | `native_src/libfreenect2/` | `libfreenect2/third_party/`, `libfreenect2/depends/LICENSES.txt` |
+| Ultralytics YOLO (optional `live` extra) | AGPL-3.0 | installed from PyPI, not bundled | upstream |
 
-| Component | License | Documentation |
-|---|---|---|
-| KinectTrace SDK | MIT | [License](../../LICENSE) |
-| KinectTrace native capture bridge | MIT | [License](kinecttrace/LICENSE) · [Attribution](kinecttrace/NOTICE) |
-| KinectTrace native Geometry extension | MIT | [License](kinecttrace/LICENSE) |
-| libfreenect2 | Apache 2.0 (selected distribution license) | [License](libfreenect2/APACHE20) · [Upstream licensing](libfreenect2/LICENSE) |
-| Third-party components | Respective upstream licenses | [Dependency notices](libfreenect2/depends/LICENSES.txt) · [nlohmann MIT](libfreenect2/third_party/nlohmann/LICENSE.MIT) |
+Copyright 2026 parallelArchitect. The MIT license above applies only to the native components listed with it. Model weights are not distributed; Ultralytics downloads them under its own license.
 
-## Native Driver
-
-KinectTrace distributes a modified libfreenect2 runtime.
-
-- [Modification notice](libfreenect2/MODIFICATIONS.txt)
-- [Upstream contributors](libfreenect2/CONTRIB)
-- [Alternative upstream GPL 2.0 license](libfreenect2/GPL2)
-
-## Attribution
-
-The KinectTrace native capture bridge was developed by
-parallelArchitect and is distributed under the MIT License.
-
-Third-party components retain their respective copyright
-notices and licensing terms.
-
-This index is not an exhaustive inventory of external dependencies.
-
-## External Dependencies
-
-Python and system dependencies retain their respective upstream licenses.
-
-The optional live acquisition environment uses Ultralytics YOLO,
-which is subject to AGPL-3.0 or applicable Enterprise licensing terms.
-KinectTrace's MIT license does not override these obligations.
-
-See [Ultralytics Licensing](https://www.ultralytics.com/license).
-
-External system libraries are not included in the native runtime archive.
+Not bundled; each keeps its own license and is installed separately: NVIDIA CUDA 12 runtime, libusb-1.0, libturbojpeg, GLFW 3, OpenCL ICD loader, OpenGL, libudev.
+<!-- END KINECTTRACE_LICENSES -->

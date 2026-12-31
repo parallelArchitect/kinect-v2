@@ -2,7 +2,7 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-SRC="$ROOT/release/native"
+SRC="${1:-$ROOT/release/native}"
 
 : "${VIRTUAL_ENV:?Activate your Python virtual environment first}"
 

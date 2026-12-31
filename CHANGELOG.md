@@ -9,6 +9,7 @@ hardware acceptance and scientific measurement accuracy are reported separately.
 - One-time ESP32 and Vibeat discovery with persistent local configuration.
 - Automatic native Geometry extension discovery.
 - Native runtime distribution including the depth-camera XYZ extension.
+- Signal architecture diagram documenting USB transport, native capture, SDK instruments and independent BPM reference acquisition.
 
 ### Fixed
 - Removed hardcoded serial-device and Bluetooth-address defaults.

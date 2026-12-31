@@ -17,7 +17,7 @@ It provides live acquisition and access to RGB, native depth, infrared, timing, 
 | **ESP32 BLE bridge** | Receives Vibeat readings over Bluetooth and forwards them to the PC for synchronized comparison with Kinect v2. | [ESP32 — board used](https://www.amazon.com/dp/B0H1M8XHZX) |
 | **Linux PC** | Records the synchronized streams and runs KinectTrace analysis. | Ubuntu workstation |
 
-**Signal path:** Vibeat → BLE → ESP32 → PC; Kinect v2 → PC. The ESP32 bridges the Vibeat reference—it does not replace the camera or calculate Kinect optical BPM.
+![KinectTrace Signal Architecture](docs/images/kinecttrace_signal_architecture.svg)
 
 ## Research Tools
 

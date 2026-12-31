@@ -4,7 +4,7 @@
 
 It provides live acquisition and access to RGB, native depth, infrared, timing, and calibration data, alongside independent forensic instruments for analyzing sensor performance, USB communication, frame synchronization, acquisition reliability, and data integrity.
 
-> [!IMPORTANT]
+> [!WARNING]
 > **Release Status — v0.3.2**
 >
 > KinectTrace has successfully completed live hardware validation and SDK regression testing.

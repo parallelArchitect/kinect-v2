@@ -1,0 +1,9 @@
+KinectTrace native runtime
+Distributor: parallelArchitect
+
+This package contains a modified libfreenect2 driver
+used by KinectTrace for Kinect v2 acquisition and
+forensic evidence collection.
+
+The modified driver is distributed under Apache License 2.0.
+Original copyright and licensing notices are retained.

@@ -43,4 +43,5 @@ KinectTrace is licensed under the **MIT License**.
 
 Copyright © 2026 parallelArchitect.
 
-See the [LICENSE](LICENSE) file for details.
+- [MIT License](LICENSE)
+- [Native Runtime & Third-Party Licenses](release/licenses/README.md)

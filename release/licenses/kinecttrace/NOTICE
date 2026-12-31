@@ -1,0 +1,3 @@
+The KinectTrace native capture bridge was developed by parallelArchitect
+and is distributed under the MIT License. It links against libfreenect2,
+distributed under Apache 2.0.

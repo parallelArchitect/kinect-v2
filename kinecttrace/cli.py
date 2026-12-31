@@ -24,6 +24,9 @@ def main(argv=None):
     # KINECTTRACE_RECORD_DISPATCH_V1
     import sys
     commands = list(sys.argv[1:] if argv is None else argv)
+    if commands and commands[0] == "discover":
+        from .discovery import main as discovery_main
+        return int(discovery_main(commands[1:]) or 0)
     if commands and commands[0] == "record":
         from .acquisition import main as record_main
         return int(record_main(commands[1:]) or 0)
@@ -46,6 +49,7 @@ def main(argv=None):
     timing = sub.add_parser("timing", help="Examine preserved host acquisition timing")
     timing.add_argument("case")
     sub.add_parser("xyz", help="Reconstruct verified depth-camera XYZ offline")
+    sub.add_parser("discover", help="One-time ESP32 and Vibeat hardware setup")
     sub.add_parser("record", help="Record synchronized Kinect v2 and Vibeat evidence")
     sub.add_parser("instruments", help="Discover SDK instruments")
     api = sub.add_parser("api", help="Inspect public Python APIs")

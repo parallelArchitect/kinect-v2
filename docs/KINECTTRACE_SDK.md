@@ -1,4 +1,4 @@
-# KinectTrace SDK 0.3.1
+# KinectTrace SDK 0.3.2
 
 KinectTrace is a modular Kinect v2 developer SDK with
 evidence-based forensic examination capabilities.

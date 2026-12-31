@@ -1,6 +1,6 @@
 # KinectTrace Linux Developer API Reference
 
-**Python SDK · API reference · Version 0.3.1**
+**Python SDK · API reference · Version 0.3.2**
 
 KinectTrace provides modular interfaces for examining preserved Kinect v2 recordings. Applications can read native sensor data, run independent forensic instruments, and reconcile evidence through Core and Governor. Source recordings remain unchanged during examination.
 
@@ -82,7 +82,9 @@ The optional offline CLI uses the same API:
 kinecttrace xyz /path/to/joint-session --frame 100 --calibration /path/to/original/calibration/manifest.json
 ```
 
-The native geometry bridge is a separate local build, not a binary supplied by the Python wheel. With matching libfreenect2 development headers and a compatible installed library, build the existing `_geometry_native.cpp` using a C++ compiler. For example, in the activated SDK environment:
+The Linux x86-64 native runtime release includes the optional native geometry bridge. Install the native runtime and the Python geometry extra before using XYZ reconstruction.
+
+For custom installations, the native geometry bridge can also be built locally. It is not a binary supplied by the Python wheel. With matching libfreenect2 development headers and a compatible installed library, build the existing `_geometry_native.cpp` using a C++ compiler. For example, in the activated SDK environment:
 
 ```bash
 PKG=$(python -c 'from pathlib import Path; import kinecttrace; print(Path(kinecttrace.__file__).parent)')

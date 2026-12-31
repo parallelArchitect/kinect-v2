@@ -4,12 +4,13 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "kinecttrace-examiner"
-version = "0.3.1"
+version = "0.3.2"
 description = "Local read-only KinectTrace evidence examiner with optional LightingTrace"
 requires-python = ">=3.10"
 dependencies = []
 
 [project.optional-dependencies]
+discovery = ["pyserial==3.5"]
 pulse = ["numpy>=1.26", "scipy>=1.11"]
 live = [
     "numpy>=1.26",
@@ -26,9 +27,7 @@ test = [
     "matplotlib>=3.8",
 ]
 
-lighting = ["kinect-lightingtrace>=0.3,<0.4"]
 geometry = ["numpy>=1.26", "scipy>=1.11"]
-all = ["kinect-lightingtrace>=0.3,<0.4", "numpy>=1.26", "scipy>=1.11"]
 
 [project.scripts]
 kinecttrace-examiner = "kinecttrace_examiner.cli:main"

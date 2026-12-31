@@ -17,7 +17,7 @@ from datetime import datetime, timezone
 class AcquisitionError(RuntimeError):
     pass
 
-def record(*, driver, bridge, serial, output_root, duration=30.0, s5w_address='c0:00:00:00:01:57', model=None):
+def record(*, driver, bridge, serial, output_root, duration=30.0, s5w_address, model=None):
     if not 20 <= duration <= 120:
         raise AcquisitionError('Duration must be 20..120 seconds')
     argv=['--driver',str(driver),'--bridge',str(bridge),'--serial',str(serial),
@@ -143,8 +143,8 @@ def main(argv=None):
     p=argparse.ArgumentParser(prog='kinecttrace record',description='Proven lifecycle Kinect v2 + Vibeat recording')
     p.add_argument('--driver',default=None,help='Override auto-discovered native driver')
     p.add_argument('--bridge',default=None,help='Override auto-discovered capture bridge')
-    p.add_argument('--serial',default='/dev/ttyUSB0')
-    p.add_argument('--s5w-address',default='c0:00:00:00:01:57')
+    p.add_argument('--serial', default=None, help='Override configured ESP32 interface')
+    p.add_argument('--s5w-address', default=None, help='Override configured Vibeat address')
     p.add_argument('--output',type=Path,default=Path.home()/'kinecttrace_recordings')
     p.add_argument('--duration',type=float,default=30.0)
     p.add_argument('--model',default=None)
@@ -154,6 +154,10 @@ def main(argv=None):
     try:
         a.driver = resolve_native_component(a.driver, key='KINECTTRACE_DRIVER_LIBRARY', filename='libfreenect2.so.0.4.0')
         a.bridge = resolve_native_component(a.bridge, key='KINECTTRACE_CAPTURE_BRIDGE', filename='libkinecttrace_capture_bridge_verified.so')
+        from .discovery import resolve_configuration
+        a.serial, a.s5w_address = resolve_configuration(
+            serial=a.serial, address=a.s5w_address
+        )
         checks=preflight(a.driver,a.bridge,a.serial,a.model)
     except (OSError,RuntimeError) as error:
         print('KINECTTRACE PREFLIGHT FAILED:',error,file=sys.stderr)

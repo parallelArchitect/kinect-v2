@@ -37,23 +37,138 @@ python3 -m venv .venv
 source .venv/bin/activate
 ```
 
+### Basic SDK installation
+
+Python 3.10 or later. Run from the repository root
+with the virtual environment activated.
+
+```bash
+python -m pip install .
+kinecttrace --help
+```
+
+### PulseTrace installation
+
+```bash
+python -m pip install '.[pulse]'
+```
+
+### LightingTrace installation
+
+```bash
+python -m pip install ./lightingtrace_v3
+```
+
 ### Validated NVIDIA CUDA 12.6 configuration
 
 ```bash
 python -m pip install torch==2.10.0+cu126 torchvision==0.25.0+cu126 --index-url https://download.pytorch.org/whl/cu126
-python -m pip install '.[live]'
+python -m pip install '.[live,discovery]'
 python -m pip check
 ```
 
 ### Native runtime installation
 
-Once the verified native package is available:
+Download and verify the native archive from GitHub Releases.
+Extract it before installation.
 
 ```bash
-bash tools/install_native.sh
-kinecttrace record --preflight
+bash tools/install_native.sh /path/to/extracted/native
 ```
 
-Configure your own ESP32 serial device and Vibeat Bluetooth address.
-Native runtime libraries are required for live recording, not offline examination.
+Native libraries are required for live recording and native XYZ reconstruction. Basic preserved-evidence examination does not require the native runtime.
 
+### One-time hardware configuration
+
+Connect the ESP32 running KinectTrace BLE firmware.
+Activate the Vibeat and turn off phone Bluetooth.
+
+```bash
+kinecttrace discover
+```
+
+Select the detected devices. Press EN/RESET only if prompted.
+Configuration is saved locally for subsequent recordings.
+
+### Record and verify
+
+```bash
+kinecttrace record --preflight
+kinecttrace record --duration 30
+```
+
+Successful recording must report FINAL RESULT: PASS.
+Calibration coverage is reported separately.
+Recording acceptance does not certify physiological accuracy.
+
+## ESP32 firmware installation
+
+Firmware source: `tools/esp32/s5w_gatt/s5w_gatt.ino`.
+
+Using Arduino CLI with a compatible classic ESP32 development board:
+
+```bash
+arduino-cli core update-index --additional-urls https://espressif.github.io/arduino-esp32/package_esp32_index.json
+arduino-cli core install esp32:esp32@3.3.11 --additional-urls https://espressif.github.io/arduino-esp32/package_esp32_index.json
+arduino-cli compile --fqbn esp32:esp32:esp32 tools/esp32/s5w_gatt
+arduino-cli board list
+```
+
+Upload using the detected serial port and matching board configuration.
+Fresh firmware flashing has not been independently validated.
+
+## Optional native Geometry
+
+```bash
+python -m pip install '.[geometry]'
+kinecttrace xyz --help
+```
+
+The compatible native runtime archive includes the XYZ extension.
+Reconstruction requires complete matching factory calibration.
+RGB registration is not established by XYZ acceptance.
+
+
+## Explore the SDK
+
+```bash
+kinecttrace instruments
+kinecttrace api Core
+kinecttrace examples
+kinecttrace gui --help
+```
+
+## Python examples
+
+### Native recording access
+
+```python
+from kinecttrace.recording import NativeRecording
+
+with NativeRecording("/path/to/native-recording") as recording:
+    print(recording.calibration_report())
+    color = recording.color(0)
+    depth = recording.depth(0)
+    infrared = recording.infrared(0)
+    print(recording.frame_metadata(0, format="pretty"))
+```
+
+### USB evidence examination
+
+```python
+from kinecttrace.usbtrace import examine_usb_session
+
+report = examine_usb_session("/path/to/usb-evidence-session")
+print(report["status"])
+```
+
+## Developer regression tests
+
+```bash
+python -m pip install ./lightingtrace_v3
+python -m pip install '.[test]'
+python -m pip check
+python -m pytest -q
+```
+
+See the [CHANGELOG](../CHANGELOG.md) for release validation results.

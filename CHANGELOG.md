@@ -3,6 +3,36 @@
 Notable changes to KinectTrace are recorded here. Functional SDK validation,
 hardware acceptance and scientific measurement accuracy are reported separately.
 
+## [0.3.2] — December 31, 2026
+
+### Added
+- One-time ESP32 and Vibeat discovery with persistent local configuration.
+- Automatic native Geometry extension discovery.
+- Native runtime distribution including the depth-camera XYZ extension.
+
+### Fixed
+- Removed hardcoded serial-device and Bluetooth-address defaults.
+- Corrected unavailable LightingTrace installation extras.
+- Updated hardware setup and native installation documentation.
+
+### Validated
+- 107 SDK regression tests passed.
+- 14 LightingTrace tests passed.
+- Native XYZ reconstruction: 193,484 valid 3D points.
+- Final 30-second synchronized Kinect v2 and Vibeat recording:
+  - 901 indexed frame bundles.
+  - 45 valid Vibeat packets.
+  - Hardware, PulseTrace, USBTrace and full camera acceptance: PASS.
+  - Joint session: VERIFIED.
+  - Final result: PASS.
+
+### Limitations
+- Live calibration acceptance covers intrinsics only.
+- Native XYZ requires complete matching factory calibration.
+- RGB registration and physiological accuracy are not established.
+- Fresh ESP32 firmware flashing remains independently unverified.
+- Public native download verification remains pending.
+
 ## [0.3.1]
 
 KinectTrace SDK integration, native hardware validation, forensic API improvements,
@@ -58,10 +88,10 @@ and standalone installation support.
 
 ### Requirements and limitations
 
-- Native runtime dependencies and optional geometry support must be installed or built for the target environment. The geometry extension is not bundled in the Python wheel.
+- Native runtime dependencies and optional geometry support must be installed or built for the target environment. The geometry extension is distributed separately in the native runtime archive, not in the Python wheel.
 - Full factory calibration is required for native XYZ; compatible external calibration may be supplied when the recording contains only intrinsics. RGB registration is not established by the XYZ test.
 - FrameTrace handoff coverage remains unavailable when the corresponding traces were not acquired.
 - `Core.examine_case()` retains its existing two-recording contract and prior regression-tested status; the December 29 two-recording comparative examination passed.
 - PulseTrace functional acceptance is not physiological accuracy certification. The December 28 recording measured an MAE of 11.10 BPM; the December 29 recording measured 6.27 BPM across 15 paired windows.
 - Successful recordings were obtained on both alternative and default storage destinations. Storage causation for earlier sequence gaps has not been established.
-- Final live acceptance passed on December 29. Portable installation documentation review and Git release publication remain pending.
+- Live acceptance passed on December 29 and was superseded by successful release acceptance on December 31, 2026. Public native download verification and release publication remain pending.

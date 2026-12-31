@@ -31,7 +31,6 @@ DATA = re.compile(rb'^DATA\s+ms=(\d+)\s+uuid=([^ ]+)\s+kind=([^ ]+)\s+raw=([0-9a
 UUID = b'6e400003-b5a3-f393-e0a9-e50e24dcca9e'
 DEFAULT_BASELINE = None
 DEFAULT_DIR = Path.home() / 'kinecttrace_recordings'
-S5W_ADDRESS = 'c0:00:00:00:01:57'
 
 
 def crc8_maxim(buf):
@@ -583,8 +582,8 @@ def main():
     ap.add_argument('--bridge', type=Path, help='Explicit verified KinectTrace capture bridge')
     ap.add_argument('--depth-monitor',type=Path,default=DEPTH_MONITOR,
                     help='Research-only RGB+depth monitor; never edits frozen baseline')
-    ap.add_argument('--serial', default='/dev/ttyUSB0')
-    ap.add_argument('--s5w-address', default=S5W_ADDRESS)
+    ap.add_argument('--serial', required=True)
+    ap.add_argument('--s5w-address', required=True)
     ap.add_argument('--duration', type=float, default=30.0, help='Stop after seconds; no keyboard movement needed')
     ap.add_argument('--model', default=None, help='Existing YOLO pose weights; default model identifier yolo11n-pose.pt')
     ap.add_argument('--output-root', type=Path, default=DEFAULT_DIR)

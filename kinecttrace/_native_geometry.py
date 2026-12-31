@@ -165,9 +165,18 @@ def depth_to_xyz(recording, index, *, calibration=None):
     """
     recording._validate(index)
     ir, color, _origin = _full_calibration(recording, calibration)
-    library = Path(__file__).with_name('_kinecttrace_geometry.so')
-    if not library.is_file():
-        raise RuntimeError('Optional native geometry extension not built; install KinectTrace geometry extra')
+    import sys
+
+    candidates = (
+        Path(sys.prefix) / 'native' / '_kinecttrace_geometry.so',
+        Path(__file__).with_name('_kinecttrace_geometry.so'),
+    )
+    library = next((p for p in candidates if p.is_file()), None)
+    if library is None:
+        raise RuntimeError(
+            'Native geometry extension unavailable. Install the KinectTrace '
+            'native runtime and geometry dependencies; see the hardware guide.'
+        )
     lib = _open_geometry_bridge(library)
     fn = lib.kinecttrace_depth_xyz
     ptr = ctypes.POINTER(ctypes.c_float)

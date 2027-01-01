@@ -4,16 +4,9 @@
 
 It provides live acquisition and access to RGB, native depth, infrared, timing, and calibration data, alongside independent forensic instruments for analyzing sensor performance, USB communication, frame synchronization, acquisition reliability, and data integrity.
 
-> [!IMPORTANT]
-> **Release Status — v0.3.2**
->
-> KinectTrace has successfully completed SDK regression testing and independent public-installation live hardware validation on January 1, 2027.
-> The final synchronized recording verified 901 frame bundles, all four native archive streams, and 43 valid reference packets.
-> Hardware, pulse, USB and full camera acceptance: **PASS**.
-> The Core SDK and recorded-data analysis tools are available.
->
-> Native runtime packages required for live Kinect v2 acquisition and native XYZ geometry are pending public release.
-> Users requiring these capabilities should wait for the official v0.3.2 release.
+## Latest Release
+
+[KinectTrace SDK v0.3.2](https://github.com/parallelArchitect/kinect-v2/releases/tag/v0.3.2) — Native Linux x86_64 runtime, source archives and SHA-256 checksums.
 
 ![KinectTrace SDK overview](docs/images/kinecttrace_dashboard.png)
 

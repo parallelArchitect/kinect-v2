@@ -13,7 +13,7 @@ hardware acceptance and scientific measurement accuracy are reported separately.
 - Added the modified libfreenect2 driver source (Apache-2.0), including its third-party headers, in `native_src/libfreenect2/`, with per-file modification notices.
 - Updated the licensing index (`release/licenses/README.md`) and the license files in `dist/kinecttrace-native-linux-x86_64.tar.gz`.
 - Documented the CUDA 12 runtime and system library requirements.
-- No changes to code, acquisition algorithms or binaries.
+- Licensing changes did not modify native runtime binaries.
 <!-- END KINECTTRACE_V032_LICENSING -->
 
 ### Added
@@ -30,7 +30,7 @@ hardware acceptance and scientific measurement accuracy are reported separately.
 - Improved supervisor failure reporting with actionable diagnostics and evidence paths.
 
 ### Validated
-- 107 SDK regression tests passed.
+- 107 SDK regression tests passed on December 31, 2026, before the final synchronization and reporting changes.
 - 14 LightingTrace tests passed.
 - Native XYZ reconstruction: 193,484 valid 3D points.
 - Final independent public-installation hardware validation (January 1, 2027):
@@ -40,15 +40,21 @@ hardware acceptance and scientific measurement accuracy are reported separately.
   - 43 valid Vibeat packets.
   - Hardware, PulseTrace, USBTrace and full camera acceptance: PASS.
   - Joint session: VERIFIED.
+  - Zero internal RGB, depth and infrared sequence gaps.
   - Final result: PASS.
+- Installed SDK API validation passed for NativeRecording, USBTrace,
+  FrameTrace, PulseTrace, Core and Governor.
+- Governor: SOURCE_RECONCILIATION_PASS, zero contradictions.
+- January 1 native XYZ validation: 193,455 valid depth-camera points.
+- Public native runtime and source archives downloaded without
+  authentication and passed SHA-256 verification.
 
 ### Limitations
 - Live calibration acceptance covers intrinsics only.
 - Native XYZ requires complete matching factory calibration.
 - RGB registration and physiological accuracy are not established.
 - Fresh ESP32 firmware flashing remains independently unverified.
-- Native release archives passed authenticated download and checksum verification.
-- Unauthenticated public download verification remains pending.
+- Independent deployment on another workstation and exact native binary build reproducibility remain unverified.
 
 ## [0.3.1]
 
@@ -111,4 +117,4 @@ and standalone installation support.
 - `Core.examine_case()` retains its existing two-recording contract and prior regression-tested status; the December 29 two-recording comparative examination passed.
 - PulseTrace functional acceptance is not physiological accuracy certification. The December 28 recording measured an MAE of 11.10 BPM; the December 29 recording measured 6.27 BPM across 15 paired windows.
 - Successful recordings were obtained on both alternative and default storage destinations. Storage causation for earlier sequence gaps has not been established.
-- Live acceptance passed on December 29 and was superseded by successful release acceptance on December 31, 2026. Public native download verification and release publication remain pending.
+- Live acceptance passed on December 29 and was superseded by successful release acceptance on December 31, 2026. Public native runtime distribution was completed in v0.3.2.

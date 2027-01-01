@@ -182,9 +182,9 @@ def main(argv=None):
         'KINECTTRACE_CALIBRATION_P0_BIN':str(journal/'factory_p0.bin'),
         'KINECTTRACE_FPS_WATCHDOG_ENABLE':'1',
     })
-    # Prevent optional experimental listeners from changing proven streaming path.
-    env.pop('KINECTTRACE_INDEPENDENT_STREAM_DIR',None)
-    env.pop('KINECTTRACE_PULSE_BOUNDED_LISTENER',None)
+    # Use the January 1, 2027 hardware-accepted synchronization configuration.
+    env.pop('KINECTTRACE_INDEPENDENT_STREAM_DIR', None)
+    env['KINECTTRACE_PULSE_BOUNDED_LISTENER'] = '1'
     args=[sys.executable, str(Path(__file__).parent/'_proven_lifecycle'/'supervisor.py'),
           '--bridge',str(Path(a.bridge).resolve()),'--serial',a.serial,
           '--duration',str(a.duration),'--output-root',str(case),
@@ -218,6 +218,11 @@ def main(argv=None):
             except subprocess.TimeoutExpired:
                 os.killpg(process.pid,signal.SIGTERM); rc=process.wait(timeout=10)
     sessions=[x for x in case.glob('joint_*') if x.is_dir()]
+
+    # Report supervisor failures before secondary manifest errors.
+    if rc != 0:
+        _report_supervisor_failure(case, rc)
+
     from ._capture_acceptance import finalize
     try:
         accepted = finalize(case, rc)
@@ -225,9 +230,42 @@ def main(argv=None):
         print(f'FULL ACCEPTANCE FAILED: {type(exc).__name__}: {exc}', flush=True)
         accepted = False
     if not _kinecttrace_record_summary(case,rc,sessions,accepted=accepted) or not accepted:
-        print('  Failure log:', case/'launcher_stderr.txt', flush=True)
+        if rc == 0:
+            _report_supervisor_failure(case, rc)
         return 2
     return 0
+
+
+
+def _report_supervisor_failure(case, rc):
+    """Expose actual acquisition diagnostics without dumping raw logs."""
+    print("\\nKINECTTRACE | ACQUISITION DIAGNOSTICS".replace("\\n", "\n"), flush=True)
+    print(f"  Supervisor exit: {rc}", flush=True)
+
+    for name in ("launcher_stdout.txt", "launcher_stderr.txt"):
+        path = case / name
+        try:
+            if not path.is_file() or path.stat().st_size == 0:
+                continue
+            with path.open("rb") as stream:
+                stream.seek(max(0, path.stat().st_size - 65536))
+                lines = stream.read().decode("utf-8", errors="replace").splitlines()
+
+            for line in lines:
+                if "PREFLIGHT FAIL:" in line:
+                    print("  " + line.strip(), flush=True)
+                elif line.startswith("Camera not opened"):
+                    print("  Camera acquisition: NOT STARTED", flush=True)
+
+            print(f"  Diagnostic log: {path}", flush=True)
+        except OSError:
+            print(f"  Diagnostic log unavailable: {path}", flush=True)
+
+    for session in sorted(case.glob("joint_*")):
+        for name in ("esp32_serial.raw", "esp32_events.jsonl"):
+            path = session / name
+            if path.is_file():
+                print(f"  Reference evidence: {path}", flush=True)
 
 
 def _kinecttrace_record_summary(case, supervisor_exit, sessions, *, accepted=False):

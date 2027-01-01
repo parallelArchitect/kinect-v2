@@ -69,14 +69,34 @@ python -m pip check
 
 ### Native runtime installation
 
-Download and verify the native archive from GitHub Releases.
-Extract it before installation.
+Linux x86-64. Activate the SDK virtual environment first.
+The following download requires the published v0.3.2 release.
 
 ```bash
-bash tools/install_native.sh /path/to/extracted/native
+(
+set -e
+BASE=https://github.com/parallelArchitect/kinect-v2/releases/download/v0.3.2
+ARCHIVE=kinecttrace-native-linux-x86_64.tar.gz
+WORK=$(mktemp -d)
+curl -fL "$BASE/$ARCHIVE" -o "$WORK/$ARCHIVE"
+curl -fL "$BASE/$ARCHIVE.sha256" -o "$WORK/$ARCHIVE.sha256"
+(cd "$WORK" && sha256sum -c "$ARCHIVE.sha256")
+tar -xzf "$WORK/$ARCHIVE" -C "$WORK"
+bash tools/install_native.sh "$WORK/native"
+)
 ```
 
-Native libraries are required for live recording and native XYZ reconstruction. Basic preserved-evidence examination does not require the native runtime.
+Native runtime dependencies on Ubuntu 24.04:
+
+```bash
+sudo apt install libusb-1.0-0 libturbojpeg libglfw3 ocl-icd-libopencl1 libopengl0
+```
+
+Install the compatible NVIDIA CUDA 12 runtime separately.
+
+The archive includes the Kinect driver, capture bridge,
+native XYZ extension, checksums and license notices.
+Offline PulseTrace does not require these native libraries.
 
 ### One-time hardware configuration
 

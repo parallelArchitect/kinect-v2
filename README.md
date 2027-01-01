@@ -7,7 +7,9 @@ It provides live acquisition and access to RGB, native depth, infrared, timing, 
 > [!IMPORTANT]
 > **Release Status — v0.3.2**
 >
-> KinectTrace has successfully completed live hardware validation and SDK regression testing.
+> KinectTrace has successfully completed SDK regression testing and independent public-installation live hardware validation on January 1, 2027.
+> The final synchronized recording verified 901 frame bundles, all four native archive streams, and 43 valid reference packets.
+> Hardware, pulse, USB and full camera acceptance: **PASS**.
 > The Core SDK and recorded-data analysis tools are available.
 >
 > Native runtime packages required for live Kinect v2 acquisition and native XYZ geometry are pending public release.

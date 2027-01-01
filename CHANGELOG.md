@@ -3,7 +3,7 @@
 Notable changes to KinectTrace are recorded here. Functional SDK validation,
 hardware acceptance and scientific measurement accuracy are reported separately.
 
-## [0.3.2] — December 31, 2026
+## [0.3.2] — January 1, 2027
 
 <!-- BEGIN KINECTTRACE_V032_LICENSING -->
 ### Licensing and source
@@ -26,14 +26,18 @@ hardware acceptance and scientific measurement accuracy are reported separately.
 - Removed hardcoded serial-device and Bluetooth-address defaults.
 - Corrected unavailable LightingTrace installation extras.
 - Updated hardware setup and native installation documentation.
+- Enabled hardware-validated timestamp-aligned frame synchronization by default.
+- Improved supervisor failure reporting with actionable diagnostics and evidence paths.
 
 ### Validated
 - 107 SDK regression tests passed.
 - 14 LightingTrace tests passed.
 - Native XYZ reconstruction: 193,484 valid 3D points.
-- Final 30-second synchronized Kinect v2 and Vibeat recording:
+- Final independent public-installation hardware validation (January 1, 2027):
+  - Standard command: `kinecttrace record --duration 30`.
+  - All four native archive streams verified.
   - 901 indexed frame bundles.
-  - 45 valid Vibeat packets.
+  - 43 valid Vibeat packets.
   - Hardware, PulseTrace, USBTrace and full camera acceptance: PASS.
   - Joint session: VERIFIED.
   - Final result: PASS.
@@ -43,7 +47,8 @@ hardware acceptance and scientific measurement accuracy are reported separately.
 - Native XYZ requires complete matching factory calibration.
 - RGB registration and physiological accuracy are not established.
 - Fresh ESP32 firmware flashing remains independently unverified.
-- Public native download verification remains pending.
+- Native release archives passed authenticated download and checksum verification.
+- Unauthenticated public download verification remains pending.
 
 ## [0.3.1]
 

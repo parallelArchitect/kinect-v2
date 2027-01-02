@@ -78,7 +78,23 @@ def main():
         if args.no_browser:
             cmd.append('--no-browser')
         print('Starting KinectTrace Photo Examiner; press Ctrl+C to stop.', flush=True)
-        return subprocess.call(cmd, cwd=(root if source_mode else Path.cwd()), env=env)
+        process = subprocess.Popen(
+            cmd,
+            cwd=(root if source_mode else Path.cwd()),
+            env=env,
+            start_new_session=True,
+        )
+        try:
+            return process.wait()
+        except KeyboardInterrupt:
+            process.terminate()
+            try:
+                process.wait(timeout=5)
+            except subprocess.TimeoutExpired:
+                process.kill()
+                process.wait()
+            print("\nKINECTTRACE EXAMINER: STOPPED", flush=True)
+            return 0
     photo = args.photo.expanduser().resolve(strict=True)
     if not photo.is_file():
         p.error('Photo must be a file')

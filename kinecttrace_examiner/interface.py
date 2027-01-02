@@ -159,7 +159,7 @@ body.kt-photo-mode {height:100dvh;display:flex;flex-direction:column;overflow:hi
 body.kt-photo-mode > header {flex:0 0 auto;}
 body.kt-photo-mode main {
   flex:1 1 auto;min-height:0;height:auto;overflow:hidden;
-  align-items:stretch;grid-template-columns:minmax(0,1fr) clamp(380px,32vw,560px);
+  align-items:stretch;grid-template-columns:minmax(0,1fr) clamp(340px,22vw,400px);
 }
 body.kt-photo-mode main > .panel {
   box-sizing:border-box;min-height:0;height:100%;max-height:100%;
@@ -229,6 +229,49 @@ body.kt-photo-mode #lightinghist {height:200px;}
  body.kt-photo-mode #lightingmapstage {width:min(100%,calc((100dvh - 175px) * var(--kt-map-ratio,1)));}
 }
 /* END_KT_PHOTO_COMPACT_RELEASE_V1 */
+
+
+/* Stable LightingTrace comparison sidebar */
+body.kt-photo-mode .kt-comparison {
+  width:100%;
+  border-collapse:collapse;
+  margin-top:10px;
+  font-size:13px;
+  font-variant-numeric:tabular-nums;
+}
+body.kt-photo-mode .kt-comparison th,
+body.kt-photo-mode .kt-comparison td {
+  padding:6px 4px;
+  border-bottom:1px solid #364754;
+  text-align:right;
+}
+body.kt-photo-mode .kt-comparison th:first-child {
+  text-align:left;
+  font-weight:500;
+}
+body.kt-photo-mode .kt-comparison td:last-child {
+  color:#FFD43B;
+}
+body.kt-photo-mode .kt-region-summary {
+  font-size:12px;
+  min-height:2.6em;
+  margin:8px 0 0;
+}
+body.kt-photo-mode #kt-measures {flex-shrink:0;}
+body.kt-photo-mode #lightinggraphpanel {
+  order:1;
+  flex-shrink:0;
+}
+body.kt-photo-mode #lightingreport details {
+  order:2;
+  flex-shrink:0;
+}
+body.kt-photo-mode #lightingprovenance {
+  max-height:none;
+  overflow:visible;
+  margin-top:8px;
+  user-select:text;
+}
 
 </style></head><body><header><strong>KinectTrace / Examiner Evidence Viewer</strong>
 <div class="muted">Original RGB · decoded Kinect depth · preserved PLY geometry · 2D pose estimates · source-linked measurements. Examiner controls interpretation.</div></header>
@@ -476,7 +519,29 @@ async function loadLighting(){if(mode!=='lighting'||!manifest?.lightingtrace_ava
  window.ktLastLightingReport=d;
  const region=d.regions.examiner_selection||null;const a=region||d.whole_image;
  $('lightingselection').textContent=region?'Region '+JSON.stringify(region.xywh):'Whole RGB frame';
- $('lightingmeasure').textContent=`ASSESSMENT: ${d.evaluation.verdict}\nRGB image: ${d.dimensions_wh.join(' × ')} px\nPixels examined: ${a.pixels.toLocaleString()}\nMean / median luma: ${a.luma_mean.toFixed(2)} / ${a.luma_median.toFixed(2)} (encoded 0–255)\nEncoded channel endpoint at 255: ${a.any_channel_255_pixels.toLocaleString()} (${(a.any_channel_255_fraction*100).toFixed(3)}%)\nEncoded channel endpoint at 0: ${a.any_channel_zero_pixels.toLocaleString()} (${(a.any_channel_zero_fraction*100).toFixed(3)}%)\nAll-channel endpoints (255 / 0): ${a.all_channels_255_pixels} / ${a.all_channels_zero_pixels}\nLuma p01/p99: ${a.luma_percentiles['1']} / ${a.luma_percentiles['99']}\nRule finding: ${d.evaluation.meaning}\n${d.limitations.join('\n')}`;
+  $('lightingmeasure').textContent=`Assessment: ${d.evaluation.verdict}
+
+IMAGE MEASUREMENTS
+
+RGB image dimensions: ${d.dimensions_wh.join(' × ')} px
+Pixels examined: ${a.pixels.toLocaleString()}
+Mean luma: ${a.luma_mean.toFixed(2)}
+Median luma: ${a.luma_median.toFixed(2)}
+Pixels with any channel at 255: ${a.any_channel_255_pixels.toLocaleString()} (${(a.any_channel_255_fraction*100).toFixed(3)}%)
+Pixels with any channel at 0: ${a.any_channel_zero_pixels.toLocaleString()} (${(a.any_channel_zero_fraction*100).toFixed(3)}%)
+Pixels with all channels at 255: ${a.all_channels_255_pixels}
+Pixels with all channels at 0: ${a.all_channels_zero_pixels}
+Luma percentiles (P01 / P99): ${Number(a.luma_percentiles['1']).toFixed(2)} / ${Number(a.luma_percentiles['99']).toFixed(2)}
+
+All luma measurements use the encoded intensity range of 0–255.
+
+DIAGNOSTIC FINDING
+
+The analysis characterizes the intensity distribution and channel saturation of the examined image region.
+
+MEASUREMENT LIMITATIONS
+
+LightingTrace analyzes recorded RGB pixel intensities, which are influenced by illumination, surface reflectance, and camera response. It does not measure physical illuminance (lux), identify light sources, or diagnose hardware defects from pixel saturation alone. Temporal flicker analysis requires multiple frames.`;
  $('lightingprovenance').textContent=photoActive?`SOURCE: Local photo selected by examiner\nSHA-256: ${d.source.sha256}\nSOURCE: ${d.source.path}\nNo Kinect capture metadata or depth assumed.`:`SOURCE SHA-256: ${d.source.sha256}\nEXACT PAIR: ${d.pair_index}\nCOLOR INDEX: ${d.color_index}\nDEVICE TICKS: ${d.color_timestamp_ticks}\nSOURCE: ${d.source.path}`;
  paintLightingMap(d.spatial);paintLightingHist(a.luma_histogram_256,d.whole_image.luma_histogram_256,Boolean(region));$('lightinghisttitle').textContent=region?'Luma histogram · selected ROI vs full frame':'Luma histogram · full RGB frame';notice(photoActive?'LightingTrace measurements loaded for selected local photo':'LightingTrace read-only RGB measurements loaded for exact pair '+i);
  }catch(e){if(gen===lightingSeq){$('lightingmeasure').textContent='LightingTrace unavailable: '+e.message;notice('LightingTrace: '+e.message);}}}
@@ -662,8 +727,18 @@ window.addEventListener('keydown',e=>{if(['INPUT','SELECT','TEXTAREA'].includes(
     if(!section||!raw||$('kt-measures'))return;
     const cards=document.createElement('div');cards.id='kt-measures';
     const technical=document.createElement('details');technical.className='kt-technical';
-    const label=document.createElement('summary');label.textContent='Technical details and limitations';
+    const label=document.createElement('summary');label.textContent='Diagnostic report and scientific limitations';
     technical.appendChild(label);raw.parentNode.insertBefore(cards,raw);
+    const provenance=$('lightingprovenance');
+    const provenanceHeading=provenance.previousElementSibling;
+    const details=document.createElement('details');
+    details.className='kt-technical kt-provenance';
+    const title=document.createElement('summary');
+    title.textContent='Exact-frame provenance';
+    details.appendChild(title);
+    provenanceHeading.replaceWith(details);
+    details.appendChild(provenance);
+
     raw.parentNode.insertBefore(technical,raw);technical.appendChild(raw);
     function node(tag,cls,txt){
       const e=document.createElement(tag);if(cls)e.className=cls;
@@ -690,28 +765,48 @@ window.addEventListener('keydown',e=>{if(['INPUT','SELECT','TEXTAREA'].includes(
       if(!d.whole_image||!d.dimensions_wh||!d.regions)return;
       last=d;cards.replaceChildren();
       const roi=d.regions.examiner_selection||null, selected=roi||d.whole_image;
-      const heading=roi?'Selected region':'Full photograph';
-      const regionText=roi&&roi.xywh?'ROI '+roi.xywh.join(', ')+' (x, y, width, height)':'All pixels';
-      card(heading,[
-        ['Image dimensions',d.dimensions_wh.join(' × ')+' px'],
-        ['Pixels measured',integer(selected.pixels)],
-        ['Mean luminance',num(selected.luma_mean)+' / 255'],
-        ['Median luminance',num(selected.luma_median)+' / 255'],
-        ['Highlights (channel 255)',percent(selected.any_channel_255_fraction)],
-        ['Shadows (channel 0)',percent(selected.any_channel_zero_fraction)],
-        ['Luminance p01 / p99',selected.luma_percentiles['1']+' / '+selected.luma_percentiles['99']],
-      ],regionText);
-      if(roi){
-        card('Full photograph · reference',[
-          ['Mean luminance',num(d.whole_image.luma_mean)+' / 255'],
-          ['Median luminance',num(d.whole_image.luma_median)+' / 255'],
-          ['Pixels measured',integer(d.whole_image.pixels)]
-        ],'ROI is shown in gold on the photograph and histogram.');
+      const full=d.whole_image;
+      const table=node('table','kt-comparison');
+      const head=table.createTHead().insertRow();
+
+      for(const title of ['Measurement','Full image','ROI']){
+        head.appendChild(node('th','',title));
       }
-      if(d.evaluation?.verdict)card('Assessment',[
-        ['Status',d.evaluation.verdict]
-      ],'Observed encoded image intensity; not a lux measurement.');
+
+      const rows=[
+        ['Pixels',a=>integer(a.pixels)],
+        ['Mean luma',a=>num(a.luma_mean)],
+        ['Median luma',a=>num(a.luma_median)],
+        ['Channel saturation (255)',a=>percent(a.any_channel_255_fraction)],
+        ['Channel zero (0)',a=>percent(a.any_channel_zero_fraction)],
+        ['P01 / P99',a=>num(a.luma_percentiles['1'])+
+          ' / '+num(a.luma_percentiles['99'])]
+      ];
+
+      const tbody=table.createTBody();
+
+      for(const [name,format] of rows){
+        const row=tbody.insertRow();
+        row.appendChild(node('th','',name));
+        row.insertCell().textContent=format(full);
+        row.insertCell().textContent=roi?format(roi):'—';
+      }
+
+      const panel=node('section','kt-measure-card');
+      panel.appendChild(node('h4','kt-section-title',
+        'Luminance measurements · 0–255'));
+      panel.appendChild(node('p','kt-measure-summary',
+        'Image: '+d.dimensions_wh.join(' × ')+' px'));
+      panel.appendChild(table);
+      panel.appendChild(node('p','kt-region-summary',
+        roi?'ROI: '+roi.xywh.join(', '):'ROI: Not selected'));
+      cards.appendChild(panel);
+
+      card('Assessment',[
+        ['Status',d.evaluation?.verdict||'NOT AVAILABLE']
+      ],'Encoded image intensity; not a lux measurement.');
     }
+
     function retry(){requestAnimationFrame(render);}
     new MutationObserver(retry).observe(raw,{childList:true,subtree:true,characterData:true});
     new MutationObserver(retry).observe(document.body,{attributes:true,attributeFilter:['class']});
